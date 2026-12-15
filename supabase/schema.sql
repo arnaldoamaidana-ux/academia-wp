@@ -108,5 +108,11 @@ create policy "votar como rival" on public.match_votes for insert to authenticat
   usuario = auth.uid() and exists (select 1 from public.matches m where m.id = partido and auth.uid() in (m.b1, m.b2)));
 create policy "moderar votos" on public.match_votes for delete to authenticated using (public.is_admin());
 
+-- Permisos de la API (los proyectos nuevos no los dan solos)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles, public.tips, public.tip_likes, public.replies, public.matches, public.match_votes to authenticated;
+grant select on public.admins to authenticated;
+grant execute on function public.is_admin() to authenticated;
+
 -- Actualización en vivo
 alter publication supabase_realtime add table public.profiles, public.tips, public.tip_likes, public.replies, public.matches, public.match_votes;
