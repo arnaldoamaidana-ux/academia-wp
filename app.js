@@ -2,27 +2,14 @@
   const $=id=>document.getElementById(id);
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const landing=$('landing'),comm=$('comunidad');
-  const route=()=>{
-    const c=location.hash==='#comunidad';
-    comm.hidden=!c;landing.hidden=c;
-    if(c)window.scrollTo(0,0);
-    else if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView();}
-  };
-  addEventListener('hashchange',route);route();
-
-  const tabs=[...document.querySelectorAll('.tabs button')];
-  tabs.forEach(b=>b.addEventListener('click',()=>{
-    tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$('t-'+x.dataset.t).hidden=!on;});
-  }));
-
   const st=$('cstatus');
-  const S={me:null,write:false,owner:false,intros:new Map(),tips:[],replies:[],matches:[],filt:'Todos',open:new Set(),rk:'mes',stats:new Map()};
+  const S={me:null,write:false,owner:false,intros:new Map(),tips:[],replies:[],matches:[],cat:null,topic:null,loaded:false,rk:'mes',stats:new Map()};
   const nm=id=>{const i=S.intros.get(id);return i?i.nombre:'Jugador'};
   const fdate=ts=>ts?new Date(ts).toLocaleDateString('es-PY',{day:'numeric',month:'short',year:'numeric'}):'';
   const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const curMonth=()=>ymd(new Date()).slice(0,7);
   $('mFecha').value=ymd(new Date());
-  const forms=['fIntro','fTip','fMatch'];
+  const forms=['fIntro','fTip','fMatch','fReply'];
   const lock=on=>forms.forEach(f=>[...$(f).elements].forEach(e=>e.disabled=on));
   lock(true);
   const fail=e=>{
@@ -137,52 +124,103 @@
     try{await ok(sb.from('profiles').upsert(row));await load();st.textContent='¡Listo! Tu presentación está publicada.';}catch(err){fail(err)}
   });
 
-  // ---------- tips ----------
-  const TIPOS=['Todos','Tip','Experiencia','Pregunta'];
-  const renderFilt=()=>{$('tFilt').innerHTML=TIPOS.map(t=>`<button type="button" data-f="${t}" aria-pressed="${S.filt===t}">${t}</button>`).join('')};
-  $('tFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.filt=b.dataset.f;renderFilt();renderPosts();});
-  renderFilt();
-  let pend=false;
-  const renderPosts=()=>{
-    const f=document.activeElement;if(f&&f.closest&&f.closest('#posts .rform')&&f.value){pend=true;return;}pend=false;
-    const byPost=new Map();S.replies.forEach(({d})=>{if(!byPost.has(d.post))byPost.set(d.post,[]);byPost.get(d.post).push(d);});
-    const list=S.tips.filter(p=>S.filt==='Todos'||p.d.tipo===S.filt);
-    $('posts').innerHTML=list.length?list.map(({id,d})=>{
-      const o=S.open.has(id),reps=byPost.get(id)||[],likes=Object.values(d.likes||{}).filter(Boolean).length,mine=!!(d.likes&&d.likes[S.me]);
-      return `<article class="post" data-id="${esc(id)}">
-        <span class="pill">${esc(d.tipo)}</span>
-        <h4 style="margin-top:8px">${esc(d.tit)}</h4>
-        <div class="meta">${nameH(d.by)} · ${fdate(d.ts)}</div>
-        <p>${esc(d.txt)}</p>
-        <div class="acts">
-          <button class="lnk like" data-a="like" aria-pressed="${mine}"${S.write&&d.by!==S.me?'':' disabled'}>Me gusta · ${likes}</button>
-          <button class="lnk" data-a="rep">${o?'Ocultar respuestas':`Respuestas (${reps.length})`}</button>
-          ${(d.by===S.me||S.owner)?'<button class="lnk" data-a="del">Borrar</button>':''}
-        </div>
-        ${o?`<div class="replies">${reps.map(r=>`<div class="reply"><b>${nameH(r.by)}</b> <span class="meta">${fdate(r.ts)}</span><br>${esc(r.txt)}</div>`).join('')||'<span class="meta">Sin respuestas todavía.</span>'}
-          ${S.write?`<form class="rform" data-id="${esc(id)}"><input maxlength="1000" placeholder="Escribí una respuesta" aria-label="Respuesta" required><button>Responder</button></form>`:''}</div>`:''}
-      </article>`}).join(''):'<p class="empty">No hay publicaciones todavía.</p>';
+  // ---------- foro ----------
+  const TIPOS=['Tip','Experiencia','Pregunta'];
+  const CATS=[
+    {g:'Comunidad'},
+    {k:'pres',ic:'P',n:'Presentaciones',d:'Conocé a los demás alumnos: quiénes son, a qué se dedican y desde cuándo juegan.'},
+    {g:'Pádel'},
+    {k:'Tip',ic:'T',n:'Tips',d:'Técnica, táctica, físico y equipamiento: lo que te sirvió en la cancha.'},
+    {k:'Experiencia',ic:'E',n:'Experiencias',d:'Torneos, clases, partidos y todo lo que vivís en la academia.'},
+    {k:'Pregunta',ic:'?',n:'Preguntas',d:'¿Tenés una duda? Preguntale a la comunidad y a los profes.'},
+    {g:'Competencia'},
+    {k:'res',ic:'R',n:'Resultados y ranking',d:'Cargá tus partidos 2 vs 2, confirmá los de tus rivales y mirá el ranking del mes.'},
+    {k:'logros',ic:'M',n:'Logros',d:'Las medallas de la comunidad y tu progreso para ganarlas.'}
+  ];
+  const catOf=k=>CATS.find(c=>c.k===k);
+  const fdt=ts=>{if(!ts)return '';const d=new Date(ts),h=d.toLocaleTimeString('es-PY',{hour:'2-digit',minute:'2-digit'});
+    const day=x=>ymd(x),t=new Date(),y=new Date(t-864e5);
+    return day(d)===day(t)?'Hoy, '+h:day(d)===day(y)?'Ayer, '+h:d.toLocaleDateString('es-PY',{day:'numeric',month:'short',year:'numeric'})+', '+h;};
+  const av=id=>`<span class="av">${esc((nm(id)||'?').trim().charAt(0).toUpperCase())}</span>`;
+  const lastH=l=>l?`<div class="flast">${av(l.by)}<b>${esc(l.t)}</b><span>por <em>${esc(nm(l.by))}</em></span><span>${fdt(l.ts)}</span></div>`:'<div class="flast"><span></span><span>Sin mensajes todavía</span></div>';
+  const repsOf=id=>S.replies.filter(r=>r.d.post===id).map(r=>r.d);
+  const topicInfo=({id,d})=>{const r=repsOf(id),lr=r[r.length-1];return {id,d,reps:r.length,likes:Object.values(d.likes||{}).filter(Boolean).length,
+    last:lr&&lr.ts>d.ts?{by:lr.by,ts:lr.ts,t:'Re: '+d.tit}:{by:d.by,ts:d.ts,t:d.tit}};};
+  const catStats=k=>{
+    if(k==='pres'){const l=[...S.intros.entries()].sort((a,b)=>(b[1].ts||0)-(a[1].ts||0))[0];
+      return {t:S.intros.size,m:S.intros.size,last:l&&{by:l[0],ts:l[1].ts,t:'Hola, soy '+l[1].nombre}};}
+    if(k==='res'){const m=S.matches[0];const tm=arr=>(arr||[]).map(nm).join(' y ');
+      return {t:S.matches.length,m:S.matches.length+S.matches.reduce((n,x)=>n+Object.keys(x.d.ok||{}).length+Object.keys(x.d.no||{}).length,0),last:m&&{by:m.d.by,ts:m.d.ts,t:tm(m.d.a)+' vs '+tm(m.d.b)}};}
+    if(k==='logros'){let n=0;S.intros.forEach((_,id)=>n+=earned(id).length);return {t:MEDALS.length,m:n,last:null,lbl:['Medallas','Ganadas']};}
+    const ts=S.tips.filter(x=>x.d.tipo===k).map(topicInfo);
+    const last=ts.map(x=>x.last).sort((a,b)=>b.ts-a.ts)[0];
+    return {t:ts.length,m:ts.length+ts.reduce((n,x)=>n+x.reps,0),last};
   };
-  $('posts').addEventListener('focusout',()=>setTimeout(()=>{if(pend)renderPosts()},0));
-  $('posts').addEventListener('click',async e=>{
+  const renderDir=()=>{
+    $('dir').innerHTML='<div class="frow fhead"><span>Foro</span><span></span><span class="fnum">Temas</span><span class="fnum">Mensajes</span><span>Último mensaje</span></div>'+
+      CATS.map(c=>{if(c.g)return `<div class="fgroup">${esc(c.g)}</div>`;
+        const s=catStats(c.k),lb=s.lbl||['temas','mensajes'];
+        return `<a class="frow" href="#comunidad/${c.k}"><span class="fic">${c.ic}</span><div class="fmain"><b>${esc(c.n)}</b><span>${esc(c.d)}</span><span class="fstats">${s.t} ${lb[0].toLowerCase()} · ${s.m} ${lb[1].toLowerCase()}</span></div>
+          <span class="fnum">${s.t}</span><span class="fnum">${s.m}</span>${c.k==='logros'?'<div class="flast"><span></span><span>Mirá tus medallas y quién tiene cada una</span></div>':lastH(s.last)}</a>`}).join('');
+  };
+  const renderCat=()=>{
+    if(!TIPOS.includes(S.cat))return;
+    const c=catOf(S.cat);$('catDesc').textContent=c.d;
+    $('newTitle').textContent=S.cat==='Pregunta'?'Nueva pregunta':'Nuevo tema en '+c.n;
+    const ts=S.tips.filter(x=>x.d.tipo===S.cat).map(topicInfo).sort((a,b)=>b.last.ts-a.last.ts);
+    $('topics').innerHTML='<div class="frow fhead"><span>Tema</span><span class="fnum">Respuestas</span><span class="fnum">Me gusta</span><span>Último mensaje</span></div>'+
+      (ts.length?ts.map(t=>`<a class="frow" href="#comunidad/${S.cat}/${esc(t.id)}"><div class="fmain"><b>${esc(t.d.tit)}</b><span>por ${nameH(t.d.by)} · ${fdt(t.d.ts)}</span><span class="fstats">${t.reps} respuestas · ${t.likes} me gusta</span></div>
+        <span class="fnum">${t.reps}</span><span class="fnum">${t.likes}</span>${lastH(t.last)}</a>`).join(''):'<p class="empty" style="padding:20px">Todavía no hay temas. ¡Abrí el primero!</p>');
+  };
+  const msgH=(by,ts,body,acts,op)=>{const p=S.intros.get(by);
+    return `<div class="msg${op?' op':''}"><div class="au">${av(by)}<span>${esc(nm(by))}${mini(by)}</span><small>${esc([p&&p.nivel&&('Nivel '+p.nivel),p&&p.prof].filter(Boolean).join(' · '))}</small></div>
+      <div class="bd"><div class="meta">${fdt(ts)}</div>${body}${acts?`<div class="acts">${acts}</div>`:''}</div></div>`;};
+  const renderTopic=()=>{
+    if(!S.topic)return;
+    const t=S.tips.find(x=>x.id===S.topic);
+    if(!t){$('thread').innerHTML=S.loaded?'<p class="empty">Este tema no existe o fue borrado.</p>':'';$('fReply').hidden=true;return;}
+    const d=t.d,likes=Object.values(d.likes||{}).filter(Boolean).length,mine=!!(d.likes&&d.likes[S.me]);
+    const acts=`<button class="lnk like" data-a="like" aria-pressed="${mine}"${S.write&&d.by!==S.me?'':' disabled'}>Me gusta · ${likes}</button>${(d.by===S.me||S.owner)?'<button class="lnk" data-a="del">Borrar tema</button>':''}`;
+    $('thread').innerHTML=msgH(d.by,d.ts,`<h3 style="margin:6px 0 0">${esc(d.tit)}</h3><p>${esc(d.txt)}</p>`,acts,true)+
+      S.replies.filter(r=>r.d.post===t.id).map(r=>msgH(r.d.by,r.d.ts,`<p>${esc(r.d.txt)}</p>`,(r.d.by===S.me||S.owner)?`<button class="lnk" data-a="delr" data-id="${esc(r.id)}">Borrar</button>`:'')).join('');
+    $('fReply').hidden=!S.write;
+  };
+  const renderForum=()=>{renderDir();renderCat();renderTopic();renderCrumbs();};
+  const renderCrumbs=()=>{
+    const c=S.cat&&catOf(S.cat),t=S.topic&&S.tips.find(x=>x.id===S.topic);
+    $('crumbs').innerHTML=!c?'<span>Foro</span>':`<a href="#comunidad">Foro</a> › `+(t?`<a href="#comunidad/${c.k}">${esc(c.n)}</a> › <span>${esc(t.d.tit)}</span>`:`<span>${esc(c.n)}</span>`);
+  };
+  const PANES=['dir','cat','topic','pres','res','logros'];
+  const showView=()=>{
+    let v='dir';
+    if(['pres','res','logros'].includes(S.cat))v=S.cat;
+    else if(TIPOS.includes(S.cat))v=S.topic?'topic':'cat';
+    else S.cat=null;
+    PANES.forEach(p=>$('t-'+p).hidden=p!==v);
+    $('fTip').hidden=true;$('newBtn').hidden=false;
+    renderForum();
+  };
+  const needIntro=()=>{if(S.intros.has(S.me))return false;st.innerHTML='Antes de publicar, presentate en <a href="#comunidad/pres">Presentaciones</a>.';return true;};
+  $('newBtn').addEventListener('click',()=>{if(needIntro())return;$('fTip').hidden=false;$('newBtn').hidden=true;$('tTit').focus();});
+  $('newCancel').addEventListener('click',()=>{$('fTip').hidden=true;$('newBtn').hidden=false;});
+  $('thread').addEventListener('click',async e=>{
     const b=e.target.closest('button[data-a]');if(!b)return;
-    const id=b.closest('.post').dataset.id,t=S.tips.find(x=>x.id===id);
-    if(b.dataset.a==='rep'){S.open.has(id)?S.open.delete(id):S.open.add(id);renderPosts();return;}
+    const id=S.topic,t=S.tips.find(x=>x.id===id);
+    if((b.dataset.a==='del'||b.dataset.a==='delr')&&b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿Seguro? Tocá de nuevo';return;}
     try{
       if(b.dataset.a==='like'){const on=!(t&&t.d.likes&&t.d.likes[S.me]);await ok(on?sb.from('tip_likes').insert({tip:id,usuario:S.me}):sb.from('tip_likes').delete().eq('tip',id).eq('usuario',S.me));}
-      if(b.dataset.a==='del'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='¿Seguro? Tocá de nuevo';return;}await ok(sb.from('tips').delete().eq('id',id));}
+      if(b.dataset.a==='del'){await ok(sb.from('tips').delete().eq('id',id));location.hash='#comunidad/'+S.cat;}
+      if(b.dataset.a==='delr')await ok(sb.from('replies').delete().eq('id',b.dataset.id));
     await load();}catch(err){fail(err)}
   });
-  $('posts').addEventListener('submit',async e=>{
-    e.preventDefault();const f=e.target,inp=f.querySelector('input'),txt=inp.value.trim();if(!txt)return;
-    if(!S.intros.has(S.me)){st.textContent='Antes de responder, presentate en la pestaña "Presentate".';return;}
-    try{await ok(sb.from('replies').insert({tip:f.dataset.id,autor:S.me,txt}));inp.value='';pend=false;await load();}catch(err){fail(err)}
+  $('fReply').addEventListener('submit',async e=>{
+    e.preventDefault();const txt=$('rTxt').value.trim();if(!txt||needIntro())return;
+    try{await ok(sb.from('replies').insert({tip:S.topic,autor:S.me,txt}));$('rTxt').value='';await load();}catch(err){fail(err)}
   });
   $('fTip').addEventListener('submit',async e=>{
-    e.preventDefault();if(!S.me)return;
-    if(!S.intros.has(S.me)){st.textContent='Antes de publicar, presentate en la pestaña "Presentate".';return;}
-    try{await ok(sb.from('tips').insert({autor:S.me,tipo:$('tTipo').value,tit:$('tTit').value.trim(),txt:$('tTxt').value.trim()}));await load();
-      $('tTit').value='';$('tTxt').value='';}catch(err){fail(err)}
+    e.preventDefault();if(!S.me||needIntro())return;
+    try{const r=await ok(sb.from('tips').insert({autor:S.me,tipo:S.cat,tit:$('tTit').value.trim(),txt:$('tTxt').value.trim()}).select('id').single());
+      $('tTit').value='';$('tTxt').value='';await load();location.hash='#comunidad/'+S.cat+'/'+r.id;}catch(err){fail(err)}
   });
 
   // ---------- resultados ----------
@@ -231,7 +269,7 @@
   });
   $('fMatch').addEventListener('submit',async e=>{
     e.preventDefault();const er=$('mErr');er.textContent='';
-    if(!S.intros.has(S.me)){er.textContent='Primero presentate en la pestaña "Presentate".';return;}
+    if(!S.intros.has(S.me)){er.textContent='Primero presentate en Presentaciones.';return;}
     const p=$('mP').value,r1=$('mR1').value,r2=$('mR2').value,fmt=$('mFmt').value;
     if(!p||!r1||!r2||new Set([p,r1,r2]).size<3){er.textContent='Elegí cuatro jugadores distintos.';return;}
     const n=fmt==='1'?[1]:[1,2,3];
@@ -245,7 +283,14 @@
     catch(err){fail(err)}
   });
 
-  const all=()=>{compute();renderPeople();fillSelects();renderPosts();renderMatches();renderLogros();};
+  const all=()=>{compute();renderPeople();fillSelects();renderMatches();renderLogros();renderForum();};
+  const route=()=>{
+    const h=decodeURIComponent(location.hash),c=h==='#comunidad'||h.startsWith('#comunidad/');
+    comm.hidden=!c;landing.hidden=c;
+    if(c){const [,cat,top]=h.split('/');S.cat=cat||null;S.topic=top||null;showView();window.scrollTo(0,0);}
+    else if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView();}
+  };
+  addEventListener('hashchange',route);route();
   all();
 
   // ---------- conexión (Supabase) ----------
@@ -268,7 +313,7 @@
     S.replies=rp.map(r=>({id:r.id,d:{post:r.tip,by:r.autor,txt:r.txt,ts:ms(r.created_at)}}));
     const votes={};vt.forEach(v=>{const o=votes[v.partido]=votes[v.partido]||{ok:{},no:{}};o[v.ok?'ok':'no'][v.usuario]=true;});
     S.matches=mt.map(m=>({id:m.id,d:{by:m.autor,a:[m.a1,m.a2],b:[m.b1,m.b2],fmt:m.fmt,sets:m.sets,fecha:m.fecha,ts:ms(m.created_at),...(votes[m.id]||{ok:{},no:{}})}}));
-    fillMine();all();
+    S.loaded=true;fillMine();all();
   };
   let timer=null;const later=()=>{clearTimeout(timer);timer=setTimeout(()=>load().catch(()=>{}),400);};
   let chan=null;
@@ -281,7 +326,8 @@
     const out=document.createElement('button');out.className='lnk';out.textContent='Salir';out.onclick=()=>sb.auth.signOut();who.append(out);
     S.write=true;lock(false);st.textContent='Cargando…';
     try{await load();st.textContent=S.intros.has(S.me)?'':'¡Bienvenido! Empezá presentándote para poder publicar y cargar partidos.';}
-    catch(e){console.error(e);st.textContent='No se pudo conectar con la comunidad. Probá recargar la página.';}
+    catch(e){console.error(e);const miss=e&&(e.code==='PGRST205'||e.code==='42P01'||/does not exist|schema cache/i.test(e.message||''));
+      st.textContent=miss?'La base de datos todavía no tiene las tablas de la comunidad: falta correr supabase/schema.sql en Supabase (SQL Editor).':'No se pudo conectar con la comunidad'+(e&&e.message?' ('+e.message+')':'')+'. Probá recargar la página.';}
     if(!chan)chan=sb.channel('wp').on('postgres_changes',{event:'*',schema:'public'},later).subscribe();
   };
   if(!sb){st.textContent='La comunidad todavía no está configurada (falta completar config.js).';}
