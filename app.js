@@ -30,6 +30,28 @@
     return [...r.entries()].sort((a,b)=>b[1].pg-a[1].pg||(b[1].pg/b[1].pj)-(a[1].pg/a[1].pj)||b[1].pj-a[1].pj);
   };
 
+  // ---------- íconos ----------
+  const ICON={
+    bienv:'<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M19 8v6M16 11h6"/>',
+    net:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+    profe:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+    star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+    first:'<ellipse cx="12" cy="8.5" rx="6" ry="6.5"/><path d="M12 15v7"/><path d="M10 6h.01M14 6h.01M12 9h.01M10 12h.01M14 12h.01"/>',
+    racha:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.2 1.6 1.2 2.8 2.5 2.8z"/>',
+    vet:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 11 2 2 4-4"/>',
+    socio:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/>',
+    rosco:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    limpio:'<path d="M7 10v12"/><path d="M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9z"/>',
+    const:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+    top3:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0V2z"/>',
+    pres:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+    Tip:'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/>',
+    Experiencia:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+    Pregunta:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+    res:'<circle cx="12" cy="12" r="10"/><path d="M6 5.3a9 9 0 0 1 0 13.4M18 5.3a9 9 0 0 0 0 13.4"/>',
+    logros:'<circle cx="12" cy="15" r="6"/><path d="M8.2 10.4 5 2h4l3 6 3-6h4l-3.2 8.4"/><path d="m12 12.5.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/>'
+  };
+  const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]||''}</svg>`;
   // ---------- logros ----------
   const TIER={1:'#cd7f32',2:'#c0c7d1',3:'#f2c94c',4:'#7fe3ff'};
   const TN=['','Bronce','Plata','Oro','Diamante'];
@@ -77,18 +99,18 @@
     return MEDALS.map(m=>{const v=Number(m.v(s))||0,t=m.lv.filter(l=>v>=l).length;return {m,v,t};}).filter(x=>x.t>0);};
   const color=(m,t)=>m.lv.length>1?TIER[t]:'#b4ec3c';
   const mini=id=>{const e=earned(id).sort((a,b)=>b.t-a.t||(b.m.lv.length-a.m.lv.length)).slice(0,4);
-    return e.length?`<span class="mini">${e.map(({m,t})=>`<i style="--c:${color(m,t)}" title="${esc(m.n+(m.lv.length>1?' '+TN[t]:''))}">${m.g}</i>`).join('')}</span>`:''};
+    return e.length?`<span class="mini">${e.map(({m,t})=>`<i style="--c:${color(m,t)}" title="${esc(m.n+(m.lv.length>1?' '+TN[t]:''))}">${svg(m.k)}</i>`).join('')}</span>`:''};
   const nameH=id=>esc(nm(id))+mini(id);
   const renderLogros=()=>{
     const s=S.stats.get(S.me);
     $('myHint').textContent=S.me&&S.intros.has(S.me)?'Tu progreso hacia cada medalla.':'Presentate para empezar a sumar medallas.';
     $('myMedals').innerHTML=MEDALS.map(m=>{
       const v=s?Number(m.v(s))||0:0,t=m.lv.filter(l=>v>=l).length,goal=m.lv[Math.min(t,m.lv.length-1)],done=t===m.lv.length;
-      return `<div class="medal${t?'':' off'}"><div class="ic" style="--c:${color(m,t)}">${m.g}</div><div><b>${esc(m.n)}${t&&m.lv.length>1?' · '+TN[t]:''}</b>
+      return `<div class="medal${t?'':' off'}"><div class="ic" style="--c:${color(m,t)}">${svg(m.k)}</div><div><b>${esc(m.n)}${t&&m.lv.length>1?' · '+TN[t]:''}</b>
         <span>${done?'¡Completada!':`${Math.min(v,goal)} de ${goal}`}</span><div class="bar"><i style="width:${Math.round(Math.min(v,goal)/goal*100)}%"></i></div></div></div>`}).join('');
     $('allMedals').innerHTML=MEDALS.map(m=>{
       const who=[...S.stats.keys()].filter(id=>S.intros.has(id)&&earned(id).some(e=>e.m===m));
-      return `<div class="medal"><div class="ic" style="--c:${m.lv.length>1?TIER[m.lv.length]:'#b4ec3c'}">${m.g}</div><div><b>${esc(m.n)}</b><span>${esc(m.d)}</span>
+      return `<div class="medal"><div class="ic" style="--c:${m.lv.length>1?TIER[m.lv.length]:'#b4ec3c'}">${svg(m.k)}</div><div><b>${esc(m.n)}</b><span>${esc(m.d)}</span>
         <div class="who">${who.length?'La tienen: '+who.slice(0,6).map(id=>esc(nm(id))).join(', ')+(who.length>6?` y ${who.length-6} más`:''):'Nadie la tiene todavía.'}</div></div></div>`}).join('');
   };
 
@@ -103,7 +125,7 @@
         <div class="meta">${[p.prof,p.nivel&&('Nivel '+p.nivel)].filter(Boolean).map(esc).join(' · ')}</div>
         ${p.bio?`<p>${esc(p.bio)}</p>`:''}
         ${p.cont?`<p class="meta">Contacto: ${esc(p.cont)}</p>`:''}
-        ${e.length?`<div class="pbadges">${e.map(({m,t})=>`<span><i style="--c:${color(m,t)}">${m.g}</i>${esc(m.n)}${m.lv.length>1?' '+TN[t]:''}</span>`).join('')}</div>`:''}
+        ${e.length?`<div class="pbadges">${e.map(({m,t})=>`<span><i style="--c:${color(m,t)}">${svg(m.k)}</i>${esc(m.n)}${m.lv.length>1?' '+TN[t]:''}</span>`).join('')}</div>`:''}
       </div>`}).join(''):'<p class="empty">Todavía nadie se presentó. ¡Sé el primero!</p>';
     const mine=S.me&&S.intros.get(S.me);
     $('introTitle').textContent=mine?'Tu presentación':'Presentate en la academia';
@@ -160,7 +182,7 @@
     $('dir').innerHTML='<div class="frow fhead"><span>Foro</span><span></span><span class="fnum">Temas</span><span class="fnum">Mensajes</span><span>Último mensaje</span></div>'+
       CATS.map(c=>{if(c.g)return `<div class="fgroup">${esc(c.g)}</div>`;
         const s=catStats(c.k),lb=s.lbl||['temas','mensajes'];
-        return `<a class="frow" href="#comunidad/${c.k}"><span class="fic">${c.ic}</span><div class="fmain"><b>${esc(c.n)}</b><span>${esc(c.d)}</span><span class="fstats">${s.t} ${lb[0].toLowerCase()} · ${s.m} ${lb[1].toLowerCase()}</span></div>
+        return `<a class="frow" href="#comunidad/${c.k}"><span class="fic">${svg(c.k)}</span><div class="fmain"><b>${esc(c.n)}</b><span>${esc(c.d)}</span><span class="fstats">${s.t} ${lb[0].toLowerCase()} · ${s.m} ${lb[1].toLowerCase()}</span></div>
           <span class="fnum">${s.t}</span><span class="fnum">${s.m}</span>${c.k==='logros'?'<div class="flast"><span></span><span>Mirá tus medallas y quién tiene cada una</span></div>':lastH(s.last)}</a>`}).join('');
   };
   const renderCat=()=>{
