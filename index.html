@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academia WP</title>
+<meta name="description" content="Academia WP: academia de pádel con metodología, seguimiento y comunidad de alumnos. Reservá tu clase de evaluación.">
+<meta name="claude:search" content="Landing page de una academia de pádel con fondo oscuro y acentos verde lima. Presenta el método de entrenamiento, la experiencia de la academia, los planes con precios, fisioterapia y un botón para reservar una clase de evaluación por WhatsApp. Incluye una comunidad para alumnos con presentaciones, un foro de tips, resultados de partidos que los rivales confirman, ranking mensual y medallas de logros. Sitio web de club deportivo, foro de escuela de pádel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12161d;--bg2:#1a2029;--card:#212834;--ink:#f3f5f7;--mute:#a7b0bd;--lime:#b4ec3c;--line:#2d3542}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0 0 .5em}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:21px;font-weight:800;line-height:1.2}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(64px,9vw,120px) 0}
+.alt{background:var(--bg2)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.go{background:var(--lime);color:#10140c}
+.ghost{border:2px solid var(--ink)}
+.wa{width:20px;height:20px;fill:currentColor;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(18,22,29,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute)}
+nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
+@media(max-width:860px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;padding:0 0 clamp(48px,8vw,96px);background:#0d1015}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,21,.15) 30%,rgba(13,16,21,.95))}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero .logo{width:clamp(150px,20vw,230px);margin-bottom:28px}
+.hero h1{font-size:clamp(44px,8vw,96px);max-width:12ch}
+.hero h1 span{display:block;color:var(--lime)}
+.hero .lead{color:#d6dbe2}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:44px;color:var(--mute);font-size:15px}
+.stats b{display:block;color:var(--ink);font-size:24px}
+
+/* pain */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,80px);align-items:center}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pains{list-style:none;padding:0;margin:0 0 32px;display:grid;gap:12px}
+.pains li{background:var(--card);padding:16px 20px;border-radius:12px;font-weight:600;display:flex;gap:14px;align-items:center}
+.pains li:before{content:"✕";color:#ff6b6b;font-weight:900}
+.punch{font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.1}
+.punch em{font-style:normal;color:var(--lime)}
+.slant{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.slant img{width:100%;aspect-ratio:3/4;object-fit:cover;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);border-radius:6px}
+.slant img:nth-child(2){margin-top:48px}
+
+/* integral */
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:40px 0}
+.feat{background:var(--card);border-radius:16px;padding:24px}
+.feat svg{width:34px;height:34px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.feat p{color:var(--mute);font-size:15px;margin:0}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+@media(max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* experiencia */
+.exp{list-style:none;padding:0;margin:24px 0;display:grid;gap:14px}
+.exp li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.exp b{display:block}
+.exp span{color:var(--mute);font-size:15px}
+.dot{width:40px;height:40px;border-radius:50%;background:rgba(180,236,60,.14);display:grid;place-items:center;color:var(--lime);font-weight:900}
+.hours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.hours div{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.hours small{color:var(--mute);display:block}
+.hours b{font-size:22px}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:150px;gap:10px}
+.mosaic img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.mosaic img:nth-child(1){grid-column:span 2;grid-row:span 2}
+.mosaic img:nth-child(4){grid-row:span 2}
+.mosaic img:nth-child(5){grid-column:span 2}
+
+/* respaldo */
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.logos div{background:var(--card);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;gap:18px}
+.logos img{height:46px;width:auto;object-fit:contain;object-position:left}
+.logos p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:820px){.logos{grid-template-columns:minmax(0,1fr)}}
+
+/* planes */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;align-items:stretch}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--card);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;border:2px solid transparent;position:relative}
+.plan.top{border-color:var(--lime)}
+.tag{position:absolute;top:-13px;left:24px;background:var(--lime);color:#10140c;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px}
+.plan .freq{color:var(--mute);font-size:15px;margin-bottom:18px}
+.price{font-size:clamp(30px,3vw,38px);font-weight:900;line-height:1}
+.price small{font-size:16px;font-weight:700;color:var(--mute)}
+.per{color:var(--mute);font-size:14px;margin:6px 0 24px}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan:not(.top) .btn{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.incl{margin-top:28px;background:var(--bg2);border-radius:18px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 28px}
+.incl h3{grid-column:1/-1;margin:0}
+.incl div{display:flex;gap:12px;color:var(--mute);font-size:15px}
+.incl div:before{content:"✓";color:var(--lime);font-weight:900}
+.incl b{color:var(--ink)}
+
+/* recuperacion */
+.menu{display:grid;gap:0;margin:24px 0 32px}
+.menu div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600}
+.menu b{color:var(--lime);white-space:nowrap}
+.allies{display:grid;gap:14px}
+.ally{background:var(--card);border-radius:16px;padding:20px;display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
+.ally img{width:120px;height:56px;object-fit:contain;border-radius:6px}
+.ally p{margin:0;color:var(--mute);font-size:15px}
+.ally b{color:var(--ink);display:block}
+@media(max-width:480px){.ally{grid-template-columns:minmax(0,1fr)}}
+.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rec img{width:100%;aspect-ratio:3/4;object-fit:cover;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
+
+/* cta */
+.cta{background:var(--lime);color:#10140c;text-align:center}
+.cta h2{max-width:18ch;margin-inline:auto}
+.cta p{font-size:19px;max-width:52ch;margin-inline:auto}
+.cta .row{justify-content:center}
+.cta .btn{background:#10140c;color:#fff}
+.cta small{display:block;margin-top:18px;font-weight:700}
+
+footer{padding:48px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+footer img{width:110px}
+.float{position:fixed;right:18px;bottom:18px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.float svg{width:30px;height:30px;fill:#fff}
+
+nav .links a.hl{color:var(--lime)}
+.cards3{display:grid;gap:12px}
+.cards3 div{background:var(--card);border-radius:14px;padding:18px 20px;border-left:4px solid var(--lime)}
+.cards3 b{display:block;font-size:18px}.cards3 span{color:var(--mute);font-size:15px}
+#comunidad{padding:48px 0 96px;min-height:80vh}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.note{background:var(--card);border-radius:12px;padding:12px 16px;color:var(--mute);font-size:15px}
+.note:empty{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.tabs button{font:inherit;font-weight:700;min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:#10140c}
+.box{background:var(--card);border-radius:18px;padding:24px;display:grid;gap:14px;margin-bottom:28px}
+.box h3{margin:0}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.grid2{grid-template-columns:minmax(0,1fr)}.grid2>span{display:none}}
+.box .btn{justify-self:start;border:0;cursor:pointer}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.person{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.person .av{width:48px;height:48px;border-radius:50%;background:var(--lime);color:#10140c;display:grid;place-items:center;font-weight:900;font-size:20px;margin-bottom:12px}
+.person h4,.post h4{margin:0;font-size:19px}
+.meta{color:var(--mute);font-size:14px}
+.person p,.post p{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:rgba(180,236,60,.14);color:var(--lime)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters button,.lnk{font:inherit;font-size:14px;font-weight:700;background:none;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+.filters button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.post{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.replies{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}
+.reply{font-size:15px}.reply b{color:var(--ink)}
+.rform{display:flex;gap:8px}.rform input{flex:1}.rform button{font:inherit;font-weight:800;border:0;border-radius:10px;background:var(--lime);color:#10140c;padding:0 16px;cursor:pointer}
+.two.top{align-items:start}
+.small{font-size:14px;color:var(--mute);margin:0}
+.sets{display:grid;gap:8px;font-size:14px;color:var(--mute);font-weight:600}
+.sets div{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.sets input{width:72px;text-align:center}
+.err{color:#ff8a8a;font-size:14px;margin:0}.err:empty{display:none}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-size:13px;font-weight:700}
+td:first-child{color:var(--lime);font-weight:900}
+.mt{margin-top:40px}
+.match{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center}
+.match .teams{font-weight:700}.match .teams .w{color:var(--lime)}
+.score{font-size:22px;font-weight:900;white-space:nowrap}
+.st{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px}
+.st.ok{background:rgba(180,236,60,.16);color:var(--lime)}.st.pe{background:rgba(255,200,80,.15);color:#ffcf66}.st.no{background:rgba(255,107,107,.15);color:#ff8a8a}
+.match .acts{grid-column:1/-1;margin:0}
+.lnk.y{background:var(--lime);color:#10140c;border-color:var(--lime)}
+.empty{color:var(--mute);padding:20px 0}
+
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.medal{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.medal.off{opacity:.55}
+.medal b{display:block;font-size:16px}.medal span{color:var(--mute);font-size:14px}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#10140c;font-size:15px;background:var(--c,#3a4453);box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+.off .ic{background:#3a4453;color:var(--mute)}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime)}
+.who{margin-top:6px;font-size:13px;color:var(--mute)}
+.mini{display:inline-flex;gap:3px;vertical-align:middle;margin-left:6px}
+.mini i{width:18px;height:18px;border-radius:50%;background:var(--c);color:#10140c;font-size:10px;font-style:normal;font-weight:900;display:grid;place-items:center}
+.pbadges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pbadges span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--card);border-radius:999px;padding:3px 10px 3px 3px}
+.pbadges i{width:20px;height:20px;border-radius:50%;background:var(--c);color:#10140c;font-size:10px;font-style:normal;font-weight:900;display:grid;place-items:center}
+.fmt{font-size:12px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
+.like[aria-pressed=true]{color:var(--lime);border-color:var(--lime)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#inicio" aria-label="Academia WP, inicio"><img src="img/logo-wp.png" alt="Academia WP" width="96"></a>
+    <div class="links">
+      <a href="#metodo">Método</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#planes">Planes</a>
+      <a href="#recuperacion">Recuperación</a>
+      <a href="#comunidad" class="hl">Comunidad</a>
+    </div>
+    <a class="btn go" href="#contacto">Clase de evaluación</a>
+  </div>
+</nav>
+
+<div id="landing">
+<header class="hero" id="inicio">
+  <img src="img/hero.jpg" alt="Entrenador de la Academia WP en la cancha con el carro de pelotas">
+  <div class="wrap">
+    <img class="logo" src="img/logo-wp.png" alt="Academia WP">
+    <h1>Entrená con método. <span>Mejorá de verdad.</span></h1>
+    <p class="lead">Formamos jugadores de pádel con un sistema de entrenamiento claro, con seguimiento y objetivos definidos.</p>
+    <div class="row">
+      <a class="btn go" href="https://wa.me/595981602900?text=Hola!%20Quiero%20reservar%20mi%20clase%20de%20evaluaci%C3%B3n%20en%20Academia%20WP" target="_blank" rel="noopener">
+        <svg class="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.7 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+        Reservá tu clase de evaluación</a>
+      <a class="btn ghost" href="#planes">Ver planes</a>
+    </div>
+    <div class="stats">
+      <div><b>Lun a vie</b>07:00 a 18:00</div>
+      <div><b>Sábados</b>08:00 a 15:00</div>
+      <div><b>Bullpadel</b>Academia patrocinada</div>
+    </div>
+  </div>
+</header>
+
+<section id="metodo">
+  <div class="wrap two">
+    <div>
+      <h2>¿Te pasa esto?</h2>
+      <ul class="pains">
+        <li>Jugás pero no mejorás</li>
+        <li>Entrenás sin un plan claro</li>
+        <li>No sabés qué corregir</li>
+        <li>Sentís que te falta algo para subir de nivel</li>
+      </ul>
+      <p class="punch">No todos los entrenamientos son iguales. En WP no venís a jugar… <em>venís a mejorar.</em></p>
+    </div>
+    <div class="slant">
+      <img src="img/jugador.jpg" alt="Jugador en plena clase de pádel">
+      <img src="img/saludo.jpg" alt="Dos alumnas saludándose después de un partido">
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Entrenamiento integral</h2>
+    <p class="lead">No solo mejorás tu juego. Mejorás tu rendimiento.</p>
+    <div class="feats">
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><h3>Fisioterapia aplicada</h3><p>Recovery express en el mismo lugar donde entrenás.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Zona de activación y prevención</h3><p>Área de calentamiento equipada con rutinas guiadas.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg><h3>Preparación física</h3><p>Más resistencia, velocidad y menos lesiones.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><h3>Psicología deportiva</h3><p>Enfoque mental del juego para competir mejor.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M8 12l3 3 5-6"/><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg><h3>Alianzas profesionales</h3><p>RM Pro Performance y SportMed.</p></div>
+    </div>
+    <div class="strip">
+      <img src="img/fisica.jpg" alt="Alumno haciendo preparación física con cajón y pesas">
+      <img src="img/tens.jpg" alt="Sesión de fisioterapia con electroestimulación">
+      <img src="img/charla.jpg" alt="Charla técnica con video en la academia">
+      <img src="img/golpe.jpg" alt="Alumno practicando un golpe en la cancha">
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap two">
+    <div>
+      <h2>Experiencia WP</h2>
+      <p class="lead">Entrenás. Competís. Vivís el pádel. Acá no solo venís a entrenar… venís a formar parte.</p>
+      <ul class="exp">
+        <li><div class="dot">1</div><div><b>Clases con metodología WP</b><span>Entrenamiento estructurado, con objetivos y seguimiento.</span></div></li>
+        <li><div class="dot">2</div><div><b>Lunes de Fijo</b><span>Categorías rotativas de 20:00 a 23:00.</span></div></li>
+        <li><div class="dot">3</div><div><b>Ranking de los Viernes + Bulls Coin</b><span>Competencia continua para medir tu progreso.</span></div></li>
+        <li><div class="dot">4</div><div><b>Torneos internos</b><span>Para poner en juego lo que entrenás.</span></div></li>
+        <li><div class="dot">5</div><div><b>Eventos exclusivos</b><span>Paladarte y Brunch and Match.</span></div></li>
+      </ul>
+      <div class="hours">
+        <div><small>Clases de lunes a viernes</small><b>07:00 – 18:00</b></div>
+        <div><small>Clases los sábados</small><b>08:00 – 15:00</b></div>
+      </div>
+    </div>
+    <div class="mosaic">
+      <img src="img/comunidad.jpg" alt="Grupo grande de alumnos de la academia festejando en la cancha">
+      <img src="img/grupo-torneo.jpg" alt="Jugadores posando en un torneo">
+      <img src="img/podio.jpg" alt="Ganadores de un torneo interno con sus premios">
+      <img src="img/alumna.jpg" alt="Alumna sentada en la cancha">
+      <img src="img/clase.jpg" alt="Clase grupal en la red">
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Respaldo profesional internacional</h2>
+    <p class="lead">Nuestra academia trabaja alineada con referentes del pádel.</p>
+    <div class="logos">
+      <div><img src="img/aulapadel.png" alt="Aula Pádel"><p>Sistema y seguimiento digital de cada alumno: evaluaciones, planificación y progreso.</p></div>
+      <div><img src="img/mmacademy.png" alt="MM Academy"><p>Metodología de alto rendimiento de MM Academy, de Manu Martín.</p></div>
+      <div><img src="img/bullpadel.png" alt="Bullpadel"><p>Academia patrocinada por Bullpadel, marca líder en pádel.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="planes">
+  <div class="wrap">
+    <h2>Elegí tu plan de entrenamiento</h2>
+    <p class="lead">Precios mensuales en guaraníes.</p>
+    <div class="plans" id="plans"></div>
+    <div class="incl">
+      <h3>Todos los planes incluyen</h3>
+      <div><span><b>Máquina lanza pelotas.</b> Entrenamiento con alta repetición y videoanálisis.</span></div>
+      <div><span><b>Área de calentamiento equipada.</b> Con rutinas guiadas de RM.</span></div>
+      <div><span><b>Jornadas de juego.</b></span></div>
+      <div><span><b>Ranking de los viernes.</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="recuperacion">
+  <div class="wrap two">
+    <div>
+      <h2>Recuperación y rendimiento</h2>
+      <p class="lead">Cuidá tu cuerpo. Mejorá tu rendimiento. Fisioterapia en la academia: recuperación muscular y prevención de lesiones donde entrenás.</p>
+      <div class="menu">
+        <div><span>Descontracturante + TENS</span><b>60.000 Gs</b></div>
+        <div><span>Ventosas</span><b>40.000 Gs</b></div>
+        <div><span>Botas de recuperación</span><b>40.000 Gs</b></div>
+      </div>
+      <h3>Beneficios exclusivos para alumnos</h3>
+      <div class="allies">
+        <div class="ally"><img src="img/rmpro.jpg" alt="RM Pro Performance"><p><b>RM Pro Performance, preparación física</b>Entrenamiento específico para pádel. Condiciones especiales para alumnos en el gimnasio de Lambaré.</p></div>
+        <div class="ally"><img src="img/sportmed.png" alt="SportMed" style="background:#2b2b2b;padding:6px"><p><b>SportMed, evaluación y control</b>Chequeo físico y seguimiento para entrenar seguro. Beneficios exclusivos en consultas.</p></div>
+      </div>
+    </div>
+    <div class="rec">
+      <img src="img/ventosas.jpg" alt="Tratamiento con ventosas">
+      <img src="img/botas.jpg" alt="Botas de recuperación">
+      <img src="img/alumna2.jpg" alt="Alumna con su paleta en la academia">
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contacto">
+  <div class="wrap">
+    <h2>Te ayudamos a empezar desde el día uno</h2>
+    <p>Reservá tu primera clase de evaluación: vemos tu nivel y te recomendamos el plan ideal.</p>
+    <div class="row">
+      <a class="btn" href="https://wa.me/595981602900?text=Hola!%20Quiero%20reservar%20mi%20clase%20de%20evaluaci%C3%B3n" target="_blank" rel="noopener">WhatsApp 0981 602 900</a>
+      <a class="btn" href="https://wa.me/595987125147?text=Hola!%20Quiero%20reservar%20mi%20clase%20de%20evaluaci%C3%B3n" target="_blank" rel="noopener">WhatsApp 0987 125 147</a>
+    </div>
+    <small>Cupos limitados</small>
+  </div>
+</section>
+
+<section class="alt" id="comunidad-intro">
+  <div class="wrap two">
+    <div>
+      <h2>Comunidad WP</h2>
+      <p class="lead">El pádel también es la gente con la que jugás. Presentate, compartí tips y cargá tus resultados para llevar el seguimiento de tus partidos.</p>
+      <div class="row"><a class="btn go" href="#comunidad">Entrar a la comunidad</a></div>
+    </div>
+    <div class="cards3">
+      <div><b>Presentate</b><span>Quién sos, a qué te dedicás y cómo contactarte.</span></div>
+      <div><b>Tips y experiencias</b><span>Consejos, dudas y lo que vas aprendiendo.</span></div>
+      <div><b>Resultados</b><span>Cargás el partido, tus rivales lo confirman y suma al ranking.</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<main id="comunidad" hidden>
+  <div class="wrap">
+    <div class="chead">
+      <div><h2>Comunidad WP</h2><p class="lead">Conocé a los demás alumnos, compartí lo que aprendés y llevá el registro de tus partidos.</p></div>
+      <a class="btn ghost" href="#inicio">Volver al inicio</a>
+    </div>
+    <p class="note" id="cstatus">Cargando la comunidad…</p>
+    <form class="box" id="fAuth" hidden>
+      <h3>Ingresá a la comunidad</h3>
+      <p class="small">Si es tu primera vez, creá tu cuenta con tu correo y una contraseña.</p>
+      <div class="grid2">
+        <label>Correo<input id="aMail" type="email" autocomplete="email" required></label>
+        <label>Contraseña<input id="aPass" type="password" autocomplete="current-password" minlength="6" required></label>
+      </div>
+      <p class="err" id="aErr"></p>
+      <div class="row" style="margin:0">
+        <button class="btn go" type="submit" data-m="in">Ingresar</button>
+        <button class="btn ghost" type="submit" data-m="up" style="background:none;color:var(--ink)">Crear cuenta</button>
+      </div>
+    </form>
+    <p class="small" id="who" hidden></p>
+    <div id="cbody" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="pres" aria-selected="true">Presentate</button>
+      <button role="tab" data-t="tips" aria-selected="false">Tips y experiencias</button>
+      <button role="tab" data-t="res" aria-selected="false">Resultados</button>
+      <button role="tab" data-t="logros" aria-selected="false">Logros</button>
+    </div>
+
+    <div class="pane" id="t-pres">
+      <form class="box" id="fIntro">
+        <h3 id="introTitle">Presentate en la academia</h3>
+        <div class="grid2">
+          <label>Nombre<input id="iNombre" required maxlength="60"></label>
+          <label>Edad<input id="iEdad" type="number" min="5" max="99"></label>
+          <label>¿A qué te dedicás?<input id="iProf" maxlength="80" placeholder="Ej: contador, estudiante, emprendedor"></label>
+          <label>Nivel o categoría<input id="iNivel" maxlength="40" placeholder="Ej: 6ta, intermedio"></label>
+        </div>
+        <label>Contame un poco de vos<textarea id="iBio" rows="3" maxlength="600" placeholder="Desde cuándo jugás, qué buscás, en qué podés ayudar a otros…"></textarea></label>
+        <label>Contacto (opcional)<input id="iCont" maxlength="100" placeholder="Instagram, LinkedIn o WhatsApp"></label>
+        <button class="btn go" type="submit" id="iSave">Publicar mi presentación</button>
+      </form>
+      <div class="people" id="people"></div>
+    </div>
+
+    <div class="pane" id="t-tips" hidden>
+      <form class="box" id="fTip">
+        <h3>Compartí algo</h3>
+        <div class="grid2">
+          <label>Tipo<select id="tTipo"><option>Tip</option><option>Experiencia</option><option>Pregunta</option></select></label>
+          <label>Título<input id="tTit" required maxlength="100"></label>
+        </div>
+        <label>Mensaje<textarea id="tTxt" rows="4" required maxlength="2000"></textarea></label>
+        <button class="btn go" type="submit">Publicar</button>
+      </form>
+      <div class="filters" id="tFilt"></div>
+      <div id="posts"></div>
+    </div>
+
+    <div class="pane" id="t-res" hidden>
+      <div class="two top">
+        <form class="box" id="fMatch">
+          <h3>Cargar resultado</h3>
+          <p class="small">Los jugadores salen de la lista de presentados. Tus rivales tienen que confirmar el resultado para que cuente en el ranking.</p>
+          <div class="grid2">
+            <label>Fecha<input id="mFecha" type="date" required></label>
+            <label>Formato<select id="mFmt"><option value="1">A 1 set</option><option value="3">Al mejor de 3 sets</option></select></label>
+          </div>
+          <div class="grid2">
+            <label>Tu compañero<select id="mP" required></select></label>
+            <span></span>
+            <label>Rival 1<select id="mR1" required></select></label>
+            <label>Rival 2<select id="mR2" required></select></label>
+          </div>
+          <div class="sets">
+            <span id="setLbl">Set (tu pareja – rivales)</span>
+            <div><input id="s1a" type="number" min="0" max="7" required aria-label="Set 1, tu pareja"> – <input id="s1b" type="number" min="0" max="7" required aria-label="Set 1, rivales"></div>
+            <div class="s23"><input id="s2a" type="number" min="0" max="7" aria-label="Set 2, tu pareja"> – <input id="s2b" type="number" min="0" max="7" aria-label="Set 2, rivales"></div>
+            <div class="s23"><input id="s3a" type="number" min="0" max="20" aria-label="Set 3, tu pareja"> – <input id="s3b" type="number" min="0" max="20" aria-label="Set 3, rivales"></div>
+          </div>
+          <p class="err" id="mErr"></p>
+          <button class="btn go" type="submit">Enviar para confirmar</button>
+        </form>
+        <div>
+          <h3>Ranking</h3>
+          <div class="filters" id="rkSel"><button type="button" data-r="mes" aria-pressed="true">Este mes</button><button type="button" data-r="hist" aria-pressed="false">Histórico</button></div>
+          <p class="small">Solo cuentan los partidos confirmados.</p>
+          <div class="scroll"><table class="rank"><thead><tr><th>#</th><th>Jugador</th><th>PJ</th><th>PG</th><th>%</th></tr></thead><tbody id="rank"></tbody></table></div>
+        </div>
+      </div>
+      <h3 class="mt">Partidos</h3>
+      <div id="matches"></div>
+    </div>
+
+    <div class="pane" id="t-logros" hidden>
+      <div class="box" id="myBox">
+        <h3>Tus logros</h3>
+        <p class="small" id="myHint">Presentate para empezar a sumar medallas.</p>
+        <div class="medals" id="myMedals"></div>
+      </div>
+      <h3>Todas las medallas</h3>
+      <div class="medals all" id="allMedals"></div>
+    </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-wp.png" alt="Academia WP">
+    <span>Lunes a viernes 07:00 a 18:00 · Sábados 08:00 a 15:00</span>
+    <span>0981 602 900 · 0987 125 147</span>
+  </div>
+</footer>
+
+<a class="float" href="https://wa.me/595981602900" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.7 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg></a>
+
+<script>
+{
+  const plans=[
+    {n:'1 vez por semana',f:'4 clases al mes',p:'340.000',c:85000},
+    {n:'2 veces por semana',f:'8 clases al mes',p:'640.000',c:80000,top:1},
+    {n:'3 veces por semana',f:'12 clases al mes',p:'840.000',c:70000},
+    {n:'Plan Competición',f:'5 veces por semana, 20 clases al mes',p:'1.250.000',c:62500}
+  ];
+  const fmt=n=>n.toLocaleString('es-PY');
+  document.getElementById('plans').innerHTML=plans.map(x=>`
+    <div class="plan${x.top?' top':''}">
+      ${x.top?'<span class="tag">Más elegido</span>':''}
+      <h3>${x.n}</h3>
+      <div class="freq">${x.f}</div>
+      <div class="price">${x.p} <small>Gs/mes</small></div>
+      <div class="per">Equivale a ${fmt(x.c)} Gs por clase</div>
+      <a class="btn go" href="https://wa.me/595981602900?text=${encodeURIComponent('Hola! Me interesa el plan '+x.n)}" target="_blank" rel="noopener">Quiero este plan</a>
+    </div>`).join('');
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
