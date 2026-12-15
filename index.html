@@ -41,12 +41,15 @@ nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
 @media(max-width:860px){nav .links{display:none}nav .btn{margin-left:auto}}
 
 /* hero */
-.hero{position:relative;min-height:min(92vh,860px);display:flex;align-items:flex-end;padding:0 0 clamp(48px,8vw,96px);background:#0d1015}
+.hero{position:relative;min-height:calc(100svh - 70px);display:flex;align-items:flex-end;padding:clamp(24px,5vh,56px) 0 clamp(28px,6vh,72px);background:#0d1015}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.55}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,21,.15) 30%,rgba(13,16,21,.95))}
 .hero .wrap{position:relative;z-index:1;width:100%}
-.hero .logo{width:clamp(150px,20vw,230px);margin-bottom:28px}
-.hero h1{font-size:clamp(44px,8vw,96px);max-width:12ch}
+.hero .logo{display:none}
+.hero h1{font-size:clamp(40px,min(7vw,9.5svh),96px);max-width:12ch;margin-bottom:.35em}
+.hero .lead{margin:0}
+.hero .row{margin-top:clamp(16px,3vh,28px)}
+.hero .stats{margin-top:clamp(18px,4vh,44px)}
 .hero h1 span{display:block;color:var(--lime)}
 .hero .lead{color:#d6dbe2}
 .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
