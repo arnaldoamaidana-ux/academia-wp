@@ -66,8 +66,10 @@ nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
 .slant img:nth-child(2){margin-top:48px}
 
 /* integral */
-.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:40px 0}
-.feat{background:var(--card);border-radius:16px;padding:24px}
+.feats{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:40px 0}
+.feat{background:var(--card);border-radius:16px;padding:24px;flex:0 0 calc((100% - 32px)/3)}
+@media(max-width:900px){.feat{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:560px){.feat{flex-basis:100%}}
 .feat svg{width:34px;height:34px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
 .feat p{color:var(--mute);font-size:15px;margin:0}
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
